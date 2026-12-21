@@ -1,5 +1,7 @@
 // Shared look of the paper: ink and paper colors, the Bristol plates and the small UI atoms.
 
+import { useSyncExternalStore } from "react";
+
 export const INK = "#241C14";
 export const PAPER = "#F3ECDC";
 export const PAPER_DK = "#EAE1CC";
@@ -58,6 +60,21 @@ export const timeAgo = (ts) => {
 export const REACTIONS = ["💩", "🔥", "👏", "😬", "🚽"];
 export const todayLine = () =>
   new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }).toUpperCase();
+
+/* Re-reads the date at local midnight so a tab left open rolls over. */
+const subscribeToDay = (notify) => {
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  const id = setTimeout(notify, next - now.getTime() + 1000);
+  return () => clearTimeout(id);
+};
+
+/** Today's date in the reader's own time zone. The page is prerendered, so the server snapshot is
+ *  empty (a hidden placeholder of similar width holds the space) and the real date appears on hydration. */
+export function TodayLine() {
+  const text = useSyncExternalStore(subscribeToDay, todayLine, () => "");
+  return text ? <>{text}</> : <span aria-hidden="true" style={{ visibility: "hidden" }}>WEDNESDAY, SEPTEMBER 30, 2026</span>;
+}
 
 
 /* ---------- Shared UI atoms ---------- */
