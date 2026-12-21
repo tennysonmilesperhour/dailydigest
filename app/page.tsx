@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { getUserId, onAuthChange, signOut, getMyProfile, isSupabaseConfigured } from "../lib/auth";
-import { INK, PAPER, SEPIA, RED, GRAIN, todayLine, rule, doubleRule } from "./components/ui";
+import { INK, PAPER, SEPIA, RED, GRAIN, TodayLine, rule, doubleRule } from "./components/ui";
 import { SignIn, BylineSetup } from "./components/Auth";
 import { Feed } from "./components/Feed";
 import { PoopSnake } from "./components/PoopSnake";
@@ -65,7 +65,7 @@ export default function App() {
         </header>
 
         <div style={{ borderTop: rule(1), borderBottom: rule(1), padding: "5px 0", textAlign: "center", fontFamily: "'Courier Prime', monospace", fontSize: 11, letterSpacing: "0.1em" }}>
-          {todayLine()} · GUT CONDITIONS: VARIABLE
+          <TodayLine /> · GUT CONDITIONS: VARIABLE
         </div>
 
         {me && (
